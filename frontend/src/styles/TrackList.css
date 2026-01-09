@@ -1,0 +1,175 @@
+.track-list {
+  width: 100%;
+}
+
+.track-list-title {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.track-list-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.track-item {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr 60px;
+  gap: 16px;
+  align-items: center;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.track-item:hover {
+  background: #282828;
+}
+
+.track-item.active {
+  background: #282828;
+}
+
+.track-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 40px;
+}
+
+.track-number {
+  color: #b3b3b3;
+  font-size: 14px;
+}
+
+.track-item:hover .track-number {
+  display: none;
+}
+
+.track-play-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.track-item:hover .track-play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-playing-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.equalizer span {
+  width: 3px;
+  background: #1db954;
+  border-radius: 3px;
+  animation: equalize 1s ease-in-out infinite;
+}
+
+.equalizer span:nth-child(1) {
+  height: 60%;
+  animation-delay: 0s;
+}
+
+.equalizer span:nth-child(2) {
+  height: 100%;
+  animation-delay: 0.2s;
+}
+
+.equalizer span:nth-child(3) {
+  height: 80%;
+  animation-delay: 0.4s;
+}
+
+@keyframes equalize {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.track-image {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.track-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.track-name {
+  color: #ffffff;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-item.active .track-name {
+  color: #1db954;
+}
+
+.track-artist {
+  color: #b3b3b3;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-album {
+  color: #b3b3b3;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-duration {
+  color: #b3b3b3;
+  font-size: 14px;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .track-item {
+    grid-template-columns: 40px 1fr 60px;
+  }
+
+  .track-album {
+    display: none;
+  }
+}
