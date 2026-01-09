@@ -1,0 +1,72 @@
+.library {
+  padding: 24px;
+  padding-bottom: 120px;
+}
+
+.library-header {
+  margin-bottom: 32px;
+}
+
+.library-title {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.library-section {
+  margin-bottom: 40px;
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.liked-songs-card {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.liked-songs-card:hover {
+  transform: scale(1.02);
+}
+
+.liked-songs-gradient {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #450af5, #c4efd9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.liked-songs-count {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .library {
+    padding: 16px;
+  }
+
+  .library-title {
+    font-size: 24px;
+  }
+
+  .library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+  }
+}
